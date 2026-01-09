@@ -1,0 +1,369 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+.burger-block {
+  width: 80%;
+  max-width: 1000px;
+  margin: 50px auto;
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px;
+}
+
+.burger-blur {
+  width: 100%;
+  display: block;
+}
+
+.burger-blur img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  color: turquoise;
+}
+
+.burger-image {
+  position: absolute;
+  right: 60px;
+  bottom: 65px;
+  width: 28%;
+  max-width: 640px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  background: white;
+}
+
+.burger-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sponsor {
+  width: 200px;
+  height: 20px;
+  position: absolute;
+  margin-top: -20px;
+  background: rgb(252, 138, 6);
+  padding: 10px 15px;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.sponsor p {
+  margin: 0;
+  font-size: 14px;
+  font-family: sans-serif;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+}
+.burger-box {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  right: 300px;
+  bottom: 50px;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.burger-box h2 {
+  margin: 0;
+  font-family: "Arial Black", sans-serif;
+  font-size: 40px;
+  color: #333;
+}
+.burger-box p {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  font-family: sans-serif;
+  color: #666;
+}
+
+.text {
+  position: absolute;
+  left: 90px;
+  bottom: 150px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.text h1 {
+  font-size: 30px;
+  font-family: "Arial Black", sans-serif;
+}
+.box-text {
+  position: absolute;
+  left: 25%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px;
+  bottom: 100px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.border-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  border: 2px solid white;
+  border-radius: 25px;
+  text-align: center;
+  width: 230px;
+  height: 35px;
+  margin: 20px -30px 0 30px;
+}
+.box-text p {
+  font-size: 15px;
+  font-family: sans-serif;
+}
+.donal{
+  width: 80%;
+  height: 60px;
+  margin: auto;
+  display: flex;
+}
+.donal-text{
+  width: 90%;
+  padding: 10px;
+  font-size: 30px;
+  color: black;
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: bolder;
+  font-style: normal;
+}
+
+.donal-box {
+  position: relative;
+  width: fit-content;
+}
+
+.donal-input {
+  width: 170px;
+  height: 30px;
+  border-radius: 9px;
+  margin-top: 15px;
+  border: 2px solid #ccc;
+  padding-left: 10px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.donal-box::after {
+  content: '';
+  position: absolute;
+  top: 20px; /* Adjusted to sit inside/near the input (15px margin + offset) */
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  background-color: #ccc;
+  border-radius: 50%; /* Optional: making it look like a placeholder for an icon? Or keeping it square as requested */
+  /* User defined square 20x20 */
+  border-radius: 0; 
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .burger-block {
+    width: 95%;
+    margin: 20px auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    /* We'll let the content flow naturally below the image on mobile if desired, 
+       or keep it absolute if we enforce min-height. 
+       Let's try a hybrid: Text below image for readability. */
+  }
+
+  .burger-blur {
+    order: 1;
+    position: relative;
+  }
+  
+  .burger-blur img {
+    border-radius: 12px 12px 0 0;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  /* Repositioning overlays to be static blocks below image */
+  .text {
+    position: static;
+    order: 2;
+    margin: 10px 0;
+    padding: 0 10px;
+    color: #333; /* Dark text for readability on white */
+    text-shadow: none;
+    text-align: center;
+  }
+  
+  .text h1 {
+    font-size: 24px;
+    margin: 10px 0;
+  }
+
+  /* Info boxes (Min order, Delivery) */
+  .box-text {
+    position: static;
+    transform: none;
+    order: 3;
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping */
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 20px;
+    color: #333;
+    text-shadow: none;
+    width: 100%;
+  }
+
+  .border-text {
+    margin: 5px;
+    border: 3px solid white;
+    color:white;
+    width: auto;
+    background-color: #03081f;
+    min-width: 140px;
+    padding: 0 10px;
+  }
+
+  /* Rating Box */
+  .burger-box {
+    position: static; /* Stack it */
+    order: 4;
+    text-align: center;
+    margin: 0 auto 20px;
+    box-shadow: none;
+    border: 3px solid black;  
+  }
+
+  /* Sponsor tag */
+  .sponsor {
+    position: absolute;
+    top: 37%;
+    left: 0;
+    margin-top: 0;
+    z-index: 10;
+  /* Keep it as an overlay tag on the image */
+  }
+
+  /* Small Burger Image - optional, maybe hide on mobile or position differently */
+  .burger-image {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    top: 200px; /* Overlap boundary of image/text */
+    right: 20px;
+    bottom: auto;
+    border: 3px solid #fff;
+    border-radius: 50%; /* Circle look? or keep rounded square */
+    z-index: 5;
+  }
+  
+  /* Donal search section */
+  .donal {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 10px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .donal-text {
+    font-size: 20px;
+    width: 100%;
+  }
+  
+  .donal-box input {
+    width: 80%;
+    max-width: 300px;
+  }
+  ::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background-color: #ccc;
+  } 
+}
+
+@media (max-width: 480px) {
+  .burger-image {
+    width: 60px;
+    height: 60px;
+    top: 210px;
+  }
+}
+.menu {
+  width: 100%;
+  background-color: #fc8a06;
+  height: 60px; /* Increased slightly for better touch targets */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  overflow: hidden; /* Hide overflow on desktop */
+}
+
+.menu ul {
+  display: flex;
+  gap: 20px; /* Use gap for consistent spacing */
+  align-items: center;
+  list-style: none;
+  padding: 0 20px;
+  margin: 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: larger;
+  font-family: sans-serif;
+  height: 100%;
+}
+
+.menu ul li {
+  flex-shrink: 0; /* Prevent items from shrinking */
+}
+
+.menu ul li a {
+  text-decoration: none;
+  color: white;
+  padding: 8px 12px;
+  transition: background-color 0.3s;
+}
+.menu ul li a:hover {
+  background-color: antiquewhite;
+  color: #03081f; /* Dark text on light hover */
+  border-radius: 8px;
+}
+
+/* Responsive Secondary Menu */
+@media (max-width: 768px) {
+  .menu {
+    justify-content: flex-start; /* Start from left on mobile */
+    overflow-x: auto; /* Enable horizontal scroll */
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+  }
+  
+  .menu ul {
+    width: auto; /* Allow it to expand */
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  
+  /* Hide scrollbar for Chrome/Safari/Opera */
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .menu {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}

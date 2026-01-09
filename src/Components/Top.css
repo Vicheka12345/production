@@ -1,0 +1,66 @@
+
+/* Base Styles (Desktop) */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color:whitesmoke;
+}
+
+.container {
+  width: 80%;
+  height: 50px; /* Changed from height to min-height */
+  padding: 0 0 0 20px;
+  margin: auto;
+  background-color: #fafafa;
+  display: flex;
+  border-radius: 0 0 10px 10px;
+  border: 1px solid rgb(194, 193, 193);
+  overflow: hidden; /* Ensures image/content doesn't bleed out of radius */
+}
+
+.container_right {
+  width: 70%;
+  display: flex;
+}
+
+.container_right h2 {
+  text-align: center;
+  margin: auto;
+  font-size: 16px;
+  font-family: sans-serif;
+  padding: 10px; /* Added padding for breathing room */
+}
+
+.container_left {
+  width: 30%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.container_left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Responsive Media Query (Mobile/Tablet) --- */
+@media (max-width: 768px) {
+  .container {
+    width: 95%; /* Take up more space on small screens */
+    flex-direction: column-reverse; /* Stack vertically: Text top, Image bottom */
+    padding: 0; /* Remove side padding to let image be full width */
+  }
+
+  .container_right, 
+  .container_left {
+    width: 100%; /* Sections take full width when stacked */
+  }
+
+  .container_left img {
+    border-radius: 0 0 10px 10px; /* Keep bottom corners rounded */
+    height: 200px; /* Give the image a set height on mobile */
+  }
+}

@@ -1,0 +1,13 @@
+.group-slide {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    overflow-x: auto; /* Allows scrolling on small screens */
+    scrollbar-width: none; /* Hide scrollbar for cleaner look */
+}
+
+/* Hide scrollbar for Chrome/Safari/Opera */
+.group-slide::-webkit-scrollbar {
+    display: none; 
+}

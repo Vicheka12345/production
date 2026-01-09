@@ -1,0 +1,154 @@
+.menu_container {
+  width: 80%;
+  display: flex;
+  margin: auto;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 20px;
+}
+.menu-contacts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+.menu-contacts ul {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: larger;
+  font-family: sans-serif;
+}
+.menu-contacts ul li {
+  margin: 0;
+}
+.menu-contacts ul li a {
+  text-decoration: none;
+  color: black;
+  padding: 8px 12px;
+  transition: background-color 0.3s;
+}
+.menu-contacts ul li a:hover {
+  background-color: #fc8a06;
+  color: white; 
+  border-radius: 8px;
+}
+/* Responsive: tablet */
+@media (max-width: 992px) {
+  .menu_container {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .menu-contacts ul {
+    gap: 16px;
+  }
+}
+
+/* Toggle Button */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Responsive: mobile */
+@media (max-width: 768px) {
+  .menu_container {
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+  }
+  
+  .menu-logo {
+    margin-bottom: 0;
+  }
+
+  /* Toggle Button Visible on Mobile */
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu-contacts {
+    display: none; /* Hidden by default */
+    width: 100%;
+    flex-direction: column;
+    margin-top: 20px;
+
+    order: 3;
+  }
+
+  /* Show when open */
+  .menu-contacts.open {
+    display: flex;
+    animation: slideDown 0.3s ease-in-out;
+  }
+
+  .menu-contacts ul {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  /* Hide Signup button on mobile to save space or adjust if needed */
+  .menu-signup {
+    display: none;
+  }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive: small phones */
+@media (max-width: 480px) {
+  .menu-contacts ul {
+    gap: 10px;
+  }
+  .menu-contacts ul li a {
+    font-size: 14px;
+  }
+  .menu_container {
+    width: 95%;
+  }
+}
+
+.btn-signup {
+  /* Layout & Size */
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 50px; /* Makes it pill-shaped */
+
+  /* Colors & Text */
+  color: white;
+  background: linear-gradient(45deg, #6e8efb, #a777e3);
+
+  /* Effects */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease; /* Smooth animation */
+  outline: none;
+}
+
+/* Hover Effect: Grows slightly and brightens */
+.btn-signup:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(110, 142, 251, 0.4);
+  filter: brightness(1.1);
+}
+
+/* Active Effect: Looks like it's being pressed */
+.btn-signup:active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
