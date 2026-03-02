@@ -48,17 +48,17 @@ const Title = ({text, image, title, desc, price}) => {
              image: foodImage1
         }
     ]
-
+    
     return (
         <React.Fragment>
-            <div className='title'>
+            <div className='title' data-aos="fade-right">
             <h2 className='title-text'>
                {text}
             </h2>  
         </div>
         <div className="image-coca">
             {items.map((item, index) => (
-                <div className="menu-card" key={index}>
+                <div className="menu-card" key={index} data-aos="fade-up">
                     <div className="card-info">
                         <h3>{item.title}</h3>
                         <p>{item.desc}</p>
@@ -83,5 +83,6 @@ const Title = ({text, image, title, desc, price}) => {
         
     )
 }
+
 
 export default Title

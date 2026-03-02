@@ -1,6 +1,7 @@
 import React from 'react'
 import Slide from './Slide.jsx'
 import Title from './Title.jsx'
+import Drinks from './Drinks.jsx'
 import slideImage1 from "../assets/img/image1.jpg"  
 import slideImage2 from "../assets/img/image2.jpg"
 import slideImage3 from "../assets/img/image3.jpg"
@@ -54,7 +55,9 @@ function GroupSlide() {
             />  
         </div>
         <Title text="Our Fast Food" />
+        <Drinks />
     </>
+    
     )
 }
 
